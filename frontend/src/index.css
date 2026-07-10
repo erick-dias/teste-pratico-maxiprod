@@ -8,6 +8,8 @@
   --accent-hover: #1f56c4;
   --danger: #c0392b;
   --danger-bg: #fdecea;
+  --success: #1e8e3e;
+  --success-bg: #e6f4ea;
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
 
   color-scheme: light dark;
@@ -29,6 +31,8 @@
     --accent-hover: #7ba1f2;
     --danger: #e57368;
     --danger-bg: #3a2220;
+    --success: #4caf6d;
+    --success-bg: #16281c;
   }
 }
 
@@ -70,6 +74,7 @@ button:disabled {
   opacity: 0.6;
 }
 
-input {
+input,
+select {
   font: inherit;
 }

@@ -51,7 +51,8 @@ main {
   color: var(--text-muted);
 }
 
-.campo input {
+.campo input,
+.campo select {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -59,9 +60,21 @@ main {
   color: var(--text);
 }
 
-.campo input:focus {
+.campo input:focus,
+.campo select:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
+}
+
+.formulario .erro,
+.formulario .dica {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.dica {
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .formulario > button {
@@ -106,6 +119,30 @@ main {
 .coluna-acao {
   text-align: right;
   white-space: nowrap;
+}
+
+.coluna-valor {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.etiqueta-despesa {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.etiqueta-receita {
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 .botao-secundario {
