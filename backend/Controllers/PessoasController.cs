@@ -67,4 +67,42 @@ public class PessoasController : ControllerBase
 
         return NoContent();
     }
+
+    /// <summary>
+    /// Totais de receitas, despesas e saldo de cada pessoa, mais a soma geral.
+    /// Os somatórios (Sum) rodam no próprio banco, via subquery correlacionada
+    /// por pessoa — não carregamos todas as transações em memória.
+    /// </summary>
+    [HttpGet("totais")]
+    public async Task<ActionResult<TotaisGeraisDto>> Totais()
+    {
+        var pessoasTotais = await _context.Pessoas
+            .Select(p => new PessoaTotalDto
+            {
+                PessoaId = p.Id,
+                Nome = p.Nome,
+                TotalReceitas = p.Transacoes
+                    .Where(t => t.Tipo == TipoTransacao.Receita)
+                    .Sum(t => (decimal?)t.Valor) ?? 0,
+                TotalDespesas = p.Transacoes
+                    .Where(t => t.Tipo == TipoTransacao.Despesa)
+                    .Sum(t => (decimal?)t.Valor) ?? 0
+            })
+            .ToListAsync();
+
+        foreach (var pessoaTotal in pessoasTotais)
+        {
+            pessoaTotal.Saldo = pessoaTotal.TotalReceitas - pessoaTotal.TotalDespesas;
+        }
+
+        var resultado = new TotaisGeraisDto
+        {
+            Pessoas = pessoasTotais,
+            TotalReceitas = pessoasTotais.Sum(p => p.TotalReceitas),
+            TotalDespesas = pessoasTotais.Sum(p => p.TotalDespesas),
+            TotalSaldo = pessoasTotais.Sum(p => p.Saldo)
+        };
+
+        return Ok(resultado);
+    }
 }
