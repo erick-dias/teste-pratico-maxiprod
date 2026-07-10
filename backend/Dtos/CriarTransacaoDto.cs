@@ -3,7 +3,7 @@ using GastosResidenciais.Api.Models;
 
 namespace GastosResidenciais.Api.Dtos;
 
-/// <summary>Dados recebidos para cadastrar uma nova Transacao.</summary>
+// O que a API espera receber no POST /api/transacoes
 public class CriarTransacaoDto
 {
     [Required(ErrorMessage = "Descrição é obrigatória.")]
@@ -15,9 +15,6 @@ public class CriarTransacaoDto
 
     public TipoTransacao Tipo { get; set; }
 
-    /// <summary>
-    /// Precisa apontar para uma Pessoa já cadastrada. Isso é conferido no
-    /// TransacaoService (não dá pra validar "existe no banco" com um atributo).
-    /// </summary>
+    // Precisa ser o Id de uma Pessoa que já existe
     public int PessoaId { get; set; }
 }

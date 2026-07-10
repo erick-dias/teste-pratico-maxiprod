@@ -2,7 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace GastosResidenciais.Api.Dtos;
 
-/// <summary>Dados recebidos para cadastrar uma nova Pessoa.</summary>
+// O que a API espera receber no POST /api/pessoas
+
 public class CriarPessoaDto
 {
     [Required(ErrorMessage = "Nome é obrigatório.")]

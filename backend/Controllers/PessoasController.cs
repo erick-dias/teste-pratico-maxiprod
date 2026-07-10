@@ -6,10 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GastosResidenciais.Api.Controllers;
 
-/// <summary>
-/// CRUD de Pessoas. Não há regra de negócio complexa aqui (fica no
-/// TransacaoService), então o controller conversa direto com o AppDbContext.
-/// </summary>
+// CRUD de Pessoas
 [ApiController]
 [Route("api/pessoas")]
 public class PessoasController : ControllerBase
@@ -21,7 +18,7 @@ public class PessoasController : ControllerBase
         _context = context;
     }
 
-    /// <summary>Lista todas as pessoas cadastradas.</summary>
+    // GET /api/pessoas — lista todo mundo.
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PessoaDto>>> Listar()
     {
@@ -32,11 +29,9 @@ public class PessoasController : ControllerBase
         return Ok(pessoas);
     }
 
-    /// <summary>
-    /// Cadastra uma nova pessoa. A validação de Nome/Idade acontece
-    /// automaticamente pelos atributos em CriarPessoaDto ([ApiController]
-    /// retorna 400 sozinho quando o ModelState é inválido).
-    /// </summary>
+    // POST /api/pessoas — cadastra uma pessoa nova.
+    // Nome/Idade são validados sozinhos pelos atributos do CriarPessoaDto
+    // (o [ApiController] já devolve 400 automático se algo estiver inválido).
     [HttpPost]
     public async Task<ActionResult<PessoaDto>> Criar(CriarPessoaDto dto)
     {
@@ -49,10 +44,9 @@ public class PessoasController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, resultado);
     }
 
-    /// <summary>
-    /// Remove uma pessoa. As transações dela são apagadas junto em cascata
-    /// (constraint ON DELETE CASCADE configurada no AppDbContext/migration).
-    /// </summary>
+    // DELETE /api/pessoas/{id} — remove a pessoa.
+    // As transações dela somem junto por causa do ON DELETE CASCADE que
+    // configurei no AppDbContext (o banco cuida disso sozinho).
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Deletar(int id)
     {
@@ -68,11 +62,10 @@ public class PessoasController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>
-    /// Totais de receitas, despesas e saldo de cada pessoa, mais a soma geral.
-    /// Os somatórios (Sum) rodam no próprio banco, via subquery correlacionada
-    /// por pessoa — não carregamos todas as transações em memória.
-    /// </summary>
+    // GET /api/pessoas/totais — receitas, despesas e saldo de cada pessoa,
+    // mais o total geral. Os Sum() aqui viram SUM do SQL (o EF Core traduz
+    // sozinho), então não fico carregando todas as transações pra memória
+    // só pra somar.
     [HttpGet("totais")]
     public async Task<ActionResult<TotaisGeraisDto>> Totais()
     {

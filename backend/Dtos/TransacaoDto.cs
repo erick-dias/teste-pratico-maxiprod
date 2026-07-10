@@ -2,7 +2,7 @@ using GastosResidenciais.Api.Models;
 
 namespace GastosResidenciais.Api.Dtos;
 
-/// <summary>Formato de Transacao devolvido pela API.</summary>
+// api devolve quando alguém pede uma Transacao
 public class TransacaoDto
 {
     public int Id { get; set; }
@@ -15,6 +15,6 @@ public class TransacaoDto
 
     public int PessoaId { get; set; }
 
-    /// <summary>Nome da pessoa dona da transação, para facilitar a exibição no front-end.</summary>
+    // nome da pessoa ja passado para nao precisar buscar pelo front
     public string PessoaNome { get; set; } = string.Empty;
 }

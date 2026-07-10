@@ -6,10 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GastosResidenciais.Api.Controllers;
 
-/// <summary>
-/// Cadastro e listagem de Transacoes. Não há edição/exclusão (fora do
-/// escopo do desafio). A regra de negócio fica no TransacaoService.
-/// </summary>
+// cadastro e listagem de Transacoes
 [ApiController]
 [Route("api/transacoes")]
 public class TransacoesController : ControllerBase
@@ -23,7 +20,7 @@ public class TransacoesController : ControllerBase
         _service = service;
     }
 
-    /// <summary>Lista todas as transações, com o nome da pessoa dona de cada uma.</summary>
+    // GET /api/transacoes — lista tudo, já com o nome da pessoa dona.
     [HttpGet]
     public async Task<ActionResult<IEnumerable<TransacaoDto>>> Listar()
     {
@@ -43,10 +40,9 @@ public class TransacoesController : ControllerBase
         return Ok(transacoes);
     }
 
-    /// <summary>
-    /// Cadastra uma nova transação. Retorna 400 se a Pessoa não existir ou
-    /// se violar a regra do menor de idade (ver TransacaoService).
-    /// </summary>
+    // POST /api/transacoes — cadastra uma transação nova.
+    // Quem valida de verdade é o TransacaoService; aqui eu só chamo ele e,
+    // se der erro de regra de negócio, devolvo 400 com a mensagem.
     [HttpPost]
     public async Task<ActionResult<TransacaoDto>> Criar(CriarTransacaoDto dto)
     {

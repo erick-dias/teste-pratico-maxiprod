@@ -5,10 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GastosResidenciais.Api.Services;
 
-/// <summary>
-/// Concentra a regra de negócio de Transacao, separada do controller:
-/// pessoa menor de 18 anos só pode cadastrar despesas, nunca receitas.
-/// </summary>
+// regras de negocio
 public class TransacaoService
 {
     private readonly AppDbContext _context;
@@ -20,12 +17,14 @@ public class TransacaoService
 
     public async Task<Transacao> CriarAsync(CriarTransacaoDto dto)
     {
+        //confere se a pessoa existe antes de qualquer outra coisa
         var pessoa = await _context.Pessoas.FindAsync(dto.PessoaId);
         if (pessoa is null)
         {
             throw new RegraDeNegocioException($"Pessoa com Id {dto.PessoaId} não encontrada.");
         }
 
+        //menor de idade não pode ter receita
         if (pessoa.Idade < 18 && dto.Tipo == TipoTransacao.Receita)
         {
             throw new RegraDeNegocioException(
@@ -43,7 +42,7 @@ public class TransacaoService
         _context.Transacoes.Add(transacao);
         await _context.SaveChangesAsync();
 
-        // Recarrega com a Pessoa incluída para o controller montar o DTO de resposta.
+      
         transacao.Pessoa = pessoa;
         return transacao;
     }
