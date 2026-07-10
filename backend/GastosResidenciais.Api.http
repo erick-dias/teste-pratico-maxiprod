@@ -1,6 +1,3 @@
-@GastosResidenciais.Api_HostAddress = http://localhost:5144
+@GastosResidenciais.Api_HostAddress = http://localhost:5188
 
-GET {{GastosResidenciais.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
+### (requisições de teste serão adicionadas junto com os controllers)

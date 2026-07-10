@@ -13,5 +13,3 @@ frontend/   Aplicação em React + TypeScript
 ```
 
 ## Como rodar
-
-
