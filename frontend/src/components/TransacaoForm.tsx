@@ -1,73 +1,82 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { criarTransacao } from '../api/transacoes'
-import type { Pessoa } from '../types/Pessoa'
-import type { TipoTransacao, Transacao } from '../types/Transacao'
+//forms de lançar uma transacao
+import { useEffect, useState, type FormEvent } from "react";
+import { criarTransacao } from "../api/transacoes";
+import type { Pessoa } from "../types/Pessoa";
+import type { TipoTransacao, Transacao } from "../types/Transacao";
 
 interface TransacaoFormProps {
-  pessoas: Pessoa[]
-  onTransacaoCriada: (transacao: Transacao) => void
+  pessoas: Pessoa[];
+  onTransacaoCriada: (transacao: Transacao) => void;
 }
 
-export function TransacaoForm({ pessoas, onTransacaoCriada }: TransacaoFormProps) {
-  const [pessoaId, setPessoaId] = useState('')
-  const [descricao, setDescricao] = useState('')
-  const [valor, setValor] = useState('')
-  const [tipo, setTipo] = useState<TipoTransacao>('Despesa')
-  const [erro, setErro] = useState<string | null>(null)
-  const [enviando, setEnviando] = useState(false)
+export function TransacaoForm({
+  pessoas,
+  onTransacaoCriada,
+}: TransacaoFormProps) {
+  const [pessoaId, setPessoaId] = useState("");
+  const [descricao, setDescricao] = useState("");
+  const [valor, setValor] = useState("");
+  const [tipo, setTipo] = useState<TipoTransacao>("Despesa");
+  const [erro, setErro] = useState<string | null>(null);
+  const [enviando, setEnviando] = useState(false);
 
-  const pessoaSelecionada = pessoas.find((pessoa) => pessoa.id === Number(pessoaId))
-  const pessoaMenorDeIdade = pessoaSelecionada !== undefined && pessoaSelecionada.idade < 18
+  const pessoaSelecionada = pessoas.find(
+    (pessoa) => pessoa.id === Number(pessoaId),
+  );
+  const pessoaMenorDeIdade =
+    pessoaSelecionada !== undefined && pessoaSelecionada.idade < 18;
 
-  // Se o usuário trocar para uma pessoa menor de idade enquanto "Receita"
-  // está selecionado, volta pra "Despesa" automaticamente (regra de negócio
-  // real do backend: menor de 18 anos só pode ter despesas).
   useEffect(() => {
-    if (pessoaMenorDeIdade && tipo === 'Receita') {
-      setTipo('Despesa')
+    if (pessoaMenorDeIdade && tipo === "Receita") {
+      setTipo("Despesa");
     }
-  }, [pessoaMenorDeIdade, tipo])
+  }, [pessoaMenorDeIdade, tipo]);
 
   async function handleSubmit(event: FormEvent) {
-    event.preventDefault()
+    event.preventDefault();
 
-    const valorNumero = Number(valor)
+    const valorNumero = Number(valor);
 
     if (!pessoaId) {
-      setErro('Selecione a pessoa.')
-      return
+      setErro("Selecione a pessoa.");
+      return;
     }
     if (!descricao.trim()) {
-      setErro('Informe a descrição.')
-      return
+      setErro("Informe a descrição.");
+      return;
     }
     if (!valor || Number.isNaN(valorNumero) || valorNumero <= 0) {
-      setErro('Informe um valor maior que zero.')
-      return
+      setErro("Informe um valor maior que zero.");
+      return;
     }
 
-    setErro(null)
-    setEnviando(true)
+    setErro(null);
+    setEnviando(true);
     try {
       const transacao = await criarTransacao({
         descricao: descricao.trim(),
         valor: valorNumero,
         tipo,
         pessoaId: Number(pessoaId),
-      })
-      onTransacaoCriada(transacao)
-      setDescricao('')
-      setValor('')
-      setTipo('Despesa')
+      });
+      onTransacaoCriada(transacao);
+
+      setDescricao("");
+      setValor("");
+      setTipo("Despesa");
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao cadastrar transação.')
+      setErro(
+        err instanceof Error ? err.message : "Erro ao cadastrar transação.",
+      );
     } finally {
-      setEnviando(false)
+      setEnviando(false);
     }
   }
 
   if (pessoas.length === 0) {
-    return <p className="vazio">Cadastre uma pessoa antes de lançar transações.</p>
+    return (
+      <p className="vazio">Cadastre uma pessoa antes de lançar transações.</p>
+    );
   }
 
   return (
@@ -127,11 +136,13 @@ export function TransacaoForm({ pessoas, onTransacaoCriada }: TransacaoFormProps
       </div>
 
       <button type="submit" disabled={enviando}>
-        {enviando ? 'Lançando…' : 'Lançar'}
+        {enviando ? "Lançando…" : "Lançar"}
       </button>
 
       {pessoaMenorDeIdade && (
-        <p className="dica">Pessoa menor de 18 anos: só é possível cadastrar despesas.</p>
+        <p className="dica">
+          Pessoa menor de 18 anos: só é possível cadastrar despesas.
+        </p>
       )}
       {erro && (
         <p className="erro" role="alert">
@@ -139,5 +150,5 @@ export function TransacaoForm({ pessoas, onTransacaoCriada }: TransacaoFormProps
         </p>
       )}
     </form>
-  )
+  );
 }

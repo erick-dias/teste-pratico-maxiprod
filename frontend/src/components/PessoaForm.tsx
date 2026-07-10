@@ -1,43 +1,45 @@
-import { useState, type FormEvent } from 'react'
-import { criarPessoa } from '../api/pessoas'
-import type { Pessoa } from '../types/Pessoa'
+//forms de cadastro de pessoa
+import { useState, type FormEvent } from "react";
+import { criarPessoa } from "../api/pessoas";
+import type { Pessoa } from "../types/Pessoa";
 
 interface PessoaFormProps {
-  onPessoaCriada: (pessoa: Pessoa) => void
+  onPessoaCriada: (pessoa: Pessoa) => void;
 }
 
 export function PessoaForm({ onPessoaCriada }: PessoaFormProps) {
-  const [nome, setNome] = useState('')
-  const [idade, setIdade] = useState('')
-  const [erro, setErro] = useState<string | null>(null)
-  const [enviando, setEnviando] = useState(false)
+  const [nome, setNome] = useState("");
+  const [idade, setIdade] = useState("");
+  const [erro, setErro] = useState<string | null>(null);
+  const [enviando, setEnviando] = useState(false);
 
   async function handleSubmit(event: FormEvent) {
-    event.preventDefault()
+    event.preventDefault();
 
-    const nomeLimpo = nome.trim()
-    const idadeNumero = Number(idade)
+    const nomeLimpo = nome.trim();
+    const idadeNumero = Number(idade);
 
     if (!nomeLimpo) {
-      setErro('Informe o nome.')
-      return
+      setErro("Informe o nome.");
+      return;
     }
-    if (idade === '' || !Number.isInteger(idadeNumero) || idadeNumero < 0) {
-      setErro('Informe uma idade válida.')
-      return
+    if (idade === "" || !Number.isInteger(idadeNumero) || idadeNumero < 0) {
+      setErro("Informe uma idade válida.");
+      return;
     }
 
-    setErro(null)
-    setEnviando(true)
+    setErro(null);
+    setEnviando(true);
     try {
-      const pessoa = await criarPessoa({ nome: nomeLimpo, idade: idadeNumero })
-      onPessoaCriada(pessoa)
-      setNome('')
-      setIdade('')
+      const pessoa = await criarPessoa({ nome: nomeLimpo, idade: idadeNumero });
+      onPessoaCriada(pessoa);
+      // limpa o formulário depois de salvar
+      setNome("");
+      setIdade("");
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Erro ao cadastrar pessoa.')
+      setErro(err instanceof Error ? err.message : "Erro ao cadastrar pessoa.");
     } finally {
-      setEnviando(false)
+      setEnviando(false);
     }
   }
 
@@ -67,7 +69,7 @@ export function PessoaForm({ onPessoaCriada }: PessoaFormProps) {
       </div>
 
       <button type="submit" disabled={enviando}>
-        {enviando ? 'Cadastrando…' : 'Cadastrar'}
+        {enviando ? "Cadastrando…" : "Cadastrar"}
       </button>
 
       {erro && (
@@ -76,5 +78,5 @@ export function PessoaForm({ onPessoaCriada }: PessoaFormProps) {
         </p>
       )}
     </form>
-  )
+  );
 }

@@ -1,17 +1,17 @@
-import { apiFetch } from './client'
-import type { NovaPessoa, Pessoa } from '../types/Pessoa'
+import { apiFetch } from "./client";
+import type { NovaPessoa, Pessoa } from "../types/Pessoa";
 
 export function listarPessoas(): Promise<Pessoa[]> {
-  return apiFetch<Pessoa[]>('/pessoas')
+  return apiFetch<Pessoa[]>("/pessoas");
 }
 
 export function criarPessoa(dados: NovaPessoa): Promise<Pessoa> {
-  return apiFetch<Pessoa>('/pessoas', {
-    method: 'POST',
+  return apiFetch<Pessoa>("/pessoas", {
+    method: "POST",
     body: JSON.stringify(dados),
-  })
+  });
 }
 
 export function deletarPessoa(id: number): Promise<void> {
-  return apiFetch<void>(`/pessoas/${id}`, { method: 'DELETE' })
+  return apiFetch<void>(`/pessoas/${id}`, { method: "DELETE" });
 }

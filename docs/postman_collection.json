@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "Controle de Gastos Residenciais",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5144/api" },
+    { "key": "pessoaId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Pessoas",
+      "item": [
+        {
+          "name": "Listar pessoas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pessoas"
+          }
+        },
+        {
+          "name": "Criar pessoa",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/pessoas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana Silva\",\n  \"idade\": 30\n}"
+            }
+          }
+        },
+        {
+          "name": "Remover pessoa",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}"
+          }
+        },
+        {
+          "name": "Totais",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pessoas/totais"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transações",
+      "item": [
+        {
+          "name": "Listar transações",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/transacoes"
+          }
+        },
+        {
+          "name": "Criar transação",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/transacoes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Salário\",\n  \"valor\": 5000,\n  \"tipo\": \"Receita\",\n  \"pessoaId\": 1\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
