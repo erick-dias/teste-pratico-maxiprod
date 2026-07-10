@@ -56,11 +56,7 @@ docs/
   postman_collection.json
 ```
 
-## Estrutura
+## Exemplo
 
-```
-Exemplo
-
-```
 <img width="610" height="907" alt="image" src="https://github.com/user-attachments/assets/efef6c8c-cdca-4224-8e3d-63953d6db0ab" />
 
