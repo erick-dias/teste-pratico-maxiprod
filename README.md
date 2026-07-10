@@ -1,6 +1,8 @@
 # Controle de Gastos Residenciais
 
-Teste técnico prático. Sistema de controle de gastos residenciais com cadastro de
+Teste técnico prático.
+
+Sistema de controle de gastos residenciais com cadastro de
 pessoas, cadastro de transações e consulta de totais.
 
 ## Estrutura do projeto
@@ -12,4 +14,4 @@ frontend/   Aplicação em React + TypeScript
 
 ## Como rodar
 
-_Em construção — instruções serão adicionadas conforme cada parte for implementada._
+
